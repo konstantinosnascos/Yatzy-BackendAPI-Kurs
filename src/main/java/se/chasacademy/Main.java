@@ -72,5 +72,13 @@ public class Main {
 
         System.out.println("Fullhus: " + rules.fullHouse(fullHouse));
         System.out.println("Inget fullhus: " + rules.fullHouse(noFullHouse));
+
+        System.out.println("Chans(3,3,3,5,5): " + rules.chance(fullHouse));
+
+        int[] yatzy = {3, 3, 3, 3, 3};
+
+        System.out.println("Yatzy(3,3,3,3,3): " + rules.yatzy(yatzy));
+        System.out.println("Inte Yatzy(3,3,3,5,5): " + rules.yatzy(fullHouse));
+
     }
 }

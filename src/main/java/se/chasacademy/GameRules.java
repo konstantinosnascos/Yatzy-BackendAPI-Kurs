@@ -91,6 +91,9 @@ public class GameRules {
 
     public int chance(int[] dice){
         int sum = 0;
+        for(int value : dice){
+            sum+=value;
+        }
         return sum;
     }
 
@@ -125,6 +128,13 @@ public class GameRules {
 
     public int yatzy(int[] dice){
         int yatzy = 50;
+        int firstDie = dice[0];
+
+        for (int value : dice) {
+            if (value != firstDie) {
+                return 0;
+            }
+        }
         return yatzy;
     }
 
