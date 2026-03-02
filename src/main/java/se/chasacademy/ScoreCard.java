@@ -11,7 +11,12 @@ public class ScoreCard {
         scores = new HashMap<>();
     }
 
-    public void registerScore(){}
+    public void registerScore(String category, int score){
+        if (scores.containsKey(category)){
+            throw new IllegalStateException(category + " is already used");
+        }
+        scores.put(category, score);
+    }
 
     public boolean isAvailable(String category){
         return !scores.containsKey(category);
