@@ -140,27 +140,13 @@ public class GameRules {
 
     public int smallStraight(int[] dice){
         int smallStraight = 15;
-        int check1 = 0;
-        int check2 = 0;
-        int check3 = 0;
-        int check4 = 0;
-        int check5 = 0;
-
-        for (int i = 0; i <= dice.length - 1; i++) {
-            if (dice[i] == 1) {
-                check1++;
-            } else if (dice[i] == 2) {
-                check2++;
-            } else if (dice[i] == 3) {
-                check3++;
-            }  else if (dice[i] == 4) {
-                check4++;
-            }  else if (dice[i] == 5) {
-                check5++;
-            }
+        int[] counts = new int[7];
+        for (int value : dice) {
+            counts[value]++;
         }
-        if (check1 == check2 && check2 == check3 && check3 == check4 && check4 == check5 && check5 == 1) {
-            return smallStraight;
+        if (counts[1] >= 1 && counts[2] >= 1 && counts[3] >= 1
+                && counts[4] >= 1 && counts[5] >= 1) {
+            return 15;
         }
         return 0;
     }

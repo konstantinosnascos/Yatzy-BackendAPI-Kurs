@@ -80,5 +80,12 @@ public class Main {
         System.out.println("Yatzy(3,3,3,3,3): " + rules.yatzy(yatzy));
         System.out.println("Inte Yatzy(3,3,3,5,5): " + rules.yatzy(fullHouse));
 
+        int[] liten = {4, 2, 3, 1, 5};
+        int[] stor = {2, 3, 4, 5, 6};
+        int[] ingen = {1, 2, 3, 4, 4};
+
+        System.out.println("Liten stege: " + rules.smallStraight(liten));
+        System.out.println("Stor stege: " + rules.bigStraight(stor));
+        System.out.println("Ingen stege: " + rules.smallStraight(ingen));
     }
 }
