@@ -54,5 +54,10 @@ public class Main {
         System.out.println("Ett par (6,6): " + rules.onePair(testDice2));
 
         System.out.println("Tva par(testDice2(6 och 5) ska bli 22): " + rules.twoPair(testDice2));
+
+        int[] testDice3 = {4, 4, 4, 2, 1};
+
+        System.out.println("Tretal (4,4,4): " + rules.threeOfAKind(testDice3));
+        System.out.println("Tretal (null): " + rules.threeOfAKind(testDice));
     }
 }
