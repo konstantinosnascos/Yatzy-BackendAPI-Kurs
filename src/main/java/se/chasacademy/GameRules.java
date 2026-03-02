@@ -49,6 +49,9 @@ public class GameRules {
                 break; //(om jag ändrar till 6 tärningar)
             }
         }
+        if (firstPair == 0 || secondPair == 0) {
+            return 0;
+        }
         return firstPair + secondPair;
     }
 

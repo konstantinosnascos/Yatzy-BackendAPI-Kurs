@@ -53,6 +53,8 @@ public class Main {
         System.out.println("Ett par (3,3): " + rules.onePair(testDice));
         System.out.println("Ett par (6,6): " + rules.onePair(testDice2));
 
+        int[] ettPar = {6, 6, 1, 2, 3};
+        System.out.println("Tva par (ett par, ska bli 0): " + rules.twoPair(ettPar));
         System.out.println("Tva par(testDice2(6 och 5) ska bli 22): " + rules.twoPair(testDice2));
 
         int[] testDice3 = {4, 4, 4, 2, 1};
