@@ -14,6 +14,18 @@ public class GameRules {
 
     public int onePair(int[] dice){
         int sum = 0;
+
+        for (int number = 6; number > 0; number--) {
+            int count = 0;
+            for (int value : dice) {
+                if (value == number) {
+                    count++;
+                }
+            }
+            if (count >= 2) {
+                return number * 2;
+            }
+        }
         return sum;
     }
 

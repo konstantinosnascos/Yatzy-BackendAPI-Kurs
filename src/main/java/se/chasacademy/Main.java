@@ -3,10 +3,23 @@ package se.chasacademy;
 public class Main {
     public static void main(String[] args) {
 
-        testDie();
-        testDiceSet();
-        testGameRules();
-
+         testDie();
+         testDiceSet();
+         testGameRules();
+//        int[] testNumbers = {2, 5, 2, 5, 6, 1};
+//
+//        for (int number = 6; number > 0; number--) {
+//            int count = 0;
+//            for (int value : testNumbers) {
+//                if (value == number) {
+//                    count++;
+//                }
+//            }
+//            if (count == 2) {
+//                System.out.println( number * 2);
+//                return;
+//            }
+//        }
     }
 
 
