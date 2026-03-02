@@ -1,4 +1,4 @@
 package se.chasacademy;
 //spara poäng logik
-public class Score {
+public class ScoreCard {
 }
