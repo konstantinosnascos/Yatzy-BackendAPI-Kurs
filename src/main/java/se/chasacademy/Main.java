@@ -5,6 +5,7 @@ public class Main {
 
         testDie();
         testDiceSet();
+        testGameRules();
 
     }
 
@@ -38,6 +39,15 @@ public class Main {
             System.out.println(v);
         }
 
+    }
+
+    public static void testGameRules() {
+        GameRules rules = new GameRules();
+        int[] testDice = {3, 3, 1, 2, 4};
+
+        System.out.println("Treor: " + rules.sumOfNumber(testDice, 3)); // 6
+        System.out.println("Ettor: " + rules.sumOfNumber(testDice, 1)); // 1
+        System.out.println("Sexor: " + rules.sumOfNumber(testDice, 6)); // 0
     }
 
 
