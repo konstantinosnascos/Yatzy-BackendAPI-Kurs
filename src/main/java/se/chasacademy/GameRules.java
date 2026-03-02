@@ -2,9 +2,15 @@ package se.chasacademy;
 //kategoriregler
 public class GameRules {
 
-    public int sumOfNumber(int[] dice, int number){
+    public int sumOfNumber(int[] dice, int number) {
         int sum = 0;
-        return sum;}
+        for (int value : dice) {
+            if (value == number) {
+                sum += value;
+            }
+        }
+        return sum;
+    }
 
     public int onePair(int[] dice){
         int sum = 0;
