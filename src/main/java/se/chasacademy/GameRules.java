@@ -54,6 +54,18 @@ public class GameRules {
 
     public int threeOfAKind(int[] dice){
         int sum = 0;
+
+        for (int number = 6; number > 0; number--) {
+            int count = 0;
+            for (int value : dice) {
+                if (value == number) {
+                    count++;
+                }
+            }
+            if (count >= 3) {
+                return number * 3;
+            }
+        }
         return sum;
     }
 
