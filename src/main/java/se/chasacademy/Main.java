@@ -59,5 +59,16 @@ public class Main {
 
         System.out.println("Tretal (4,4,4): " + rules.threeOfAKind(testDice3));
         System.out.println("Tretal (null): " + rules.threeOfAKind(testDice));
+
+        int[] testDice4 = {5, 5, 5, 2, 5};
+
+        System.out.println("Fyrtal (5,5,5,5): " + rules.fourOfAKind(testDice4));
+        System.out.println("Fyrtal (null): " + rules.fourOfAKind(testDice));
+
+        int[] fullHouse = {3, 3, 3, 5, 5};
+        int[] noFullHouse = {3, 3, 3, 1, 2};
+
+        System.out.println("Fullhus: " + rules.fullHouse(fullHouse));
+        System.out.println("Inget fullhus: " + rules.fullHouse(noFullHouse));
     }
 }

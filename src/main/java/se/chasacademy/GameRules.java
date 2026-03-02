@@ -71,6 +71,18 @@ public class GameRules {
 
     public int fourOfAKind(int[] dice){
         int sum = 0;
+
+        for (int number = 6; number > 0; number--) {
+            int count = 0;
+            for (int value : dice) {
+                if (value == number) {
+                    count++;
+                }
+            }
+            if (count >= 4) {
+                return number * 4;
+            }
+        }
         return sum;
     }
 
@@ -79,9 +91,33 @@ public class GameRules {
         return sum;
     }
 
-    public int fullHouse(int[] dice){
-        int sum = 0;
-        return sum;
+    public int fullHouse(int[] dice) {
+        int firstThree = threeOfAKind(dice);
+        int check = firstThree / 3;
+        int firstPair = 0;
+
+        if (firstThree == 0) {
+            return 0;
+        }
+        for (int number = 6; number > 0; number--) {
+            int count = 0;
+            if (number == check) {
+                continue;
+            }
+            for (int value : dice) {
+                if (value == number) {
+                    count++;
+                }
+            }
+            if (count >= 2) {
+                firstPair = number * 2;
+                break;
+            }
+        }
+        if (firstThree != 0 && firstPair != 0) {
+            return firstPair + firstThree;
+        }
+        return 0;
     }
 
     public int yatzy(int[] dice){
