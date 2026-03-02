@@ -146,13 +146,21 @@ public class GameRules {
         }
         if (counts[1] >= 1 && counts[2] >= 1 && counts[3] >= 1
                 && counts[4] >= 1 && counts[5] >= 1) {
-            return 15;
+            return smallStraight;
         }
         return 0;
     }
 
     public int bigStraight(int[] dice){
         int bigStraight = 20;
-        return bigStraight;
+        int[] counts = new int[7];
+        for (int value : dice) {
+            counts[value]++;
+        }
+        if (counts[6] >= 1 && counts[2] >= 1 && counts[3] >= 1
+                && counts[4] >= 1 && counts[5] >= 1) {
+            return bigStraight;
+        }
+        return 0;
     }
 }
