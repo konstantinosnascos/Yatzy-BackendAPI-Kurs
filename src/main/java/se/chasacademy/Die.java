@@ -6,8 +6,8 @@ public class Die {
     private boolean held;
 
     public Die(int value, boolean held) {
-        this.value = value;
-        this.held = held;
+        this.value = 1;
+        this.held = false;
     }
 
     public void roll() {
