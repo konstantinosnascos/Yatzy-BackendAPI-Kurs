@@ -29,9 +29,27 @@ public class GameRules {
         return sum;
     }
 
-    public int twoPair(int[] dice){
-        int sum = 0;
-        return sum;
+    public int twoPair(int[] dice) {
+        int firstPair = onePair(dice);
+        int check = firstPair / 2;
+        int secondPair = 0;
+
+        for (int number = 6; number > 0; number--) {
+            int count = 0;
+            if (number == check) {
+                continue;
+            }
+            for (int value : dice) {
+                if (value == number) {
+                    count++;
+                }
+            }
+            if (count >= 2) {
+                secondPair = number * 2;
+                break; //(om jag ändrar till 6 tärningar)
+            }
+        }
+        return firstPair + secondPair;
     }
 
     public int threeOfAKind(int[] dice){

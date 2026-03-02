@@ -52,5 +52,7 @@ public class Main {
 
         System.out.println("Ett par (3,3): " + rules.onePair(testDice));
         System.out.println("Ett par (6,6): " + rules.onePair(testDice2));
+
+        System.out.println("Tva par(testDice2(6 och 5) ska bli 22): " + rules.twoPair(testDice2));
     }
 }
