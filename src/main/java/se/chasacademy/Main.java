@@ -3,23 +3,10 @@ package se.chasacademy;
 public class Main {
     public static void main(String[] args) {
 
-         testDie();
-         testDiceSet();
-         testGameRules();
-//        int[] testNumbers = {2, 5, 2, 5, 6, 1};
-//
-//        for (int number = 6; number > 0; number--) {
-//            int count = 0;
-//            for (int value : testNumbers) {
-//                if (value == number) {
-//                    count++;
-//                }
-//            }
-//            if (count == 2) {
-//                System.out.println( number * 2);
-//                return;
-//            }
-//        }
+        testDie();
+        testDiceSet();
+        testGameRules();
+
     }
 
 
@@ -57,11 +44,13 @@ public class Main {
     public static void testGameRules() {
         GameRules rules = new GameRules();
         int[] testDice = {3, 3, 1, 2, 4};
+        int[] testDice2 = {6, 6, 1, 5, 5};
 
-        System.out.println("Treor: " + rules.sumOfNumber(testDice, 3)); // 6
-        System.out.println("Ettor: " + rules.sumOfNumber(testDice, 1)); // 1
-        System.out.println("Sexor: " + rules.sumOfNumber(testDice, 6)); // 0
+        System.out.println("Treor: " + rules.sumOfNumber(testDice, 3));
+        System.out.println("Ettor: " + rules.sumOfNumber(testDice, 1));
+        System.out.println("Sexor: " + rules.sumOfNumber(testDice, 6));
+
+        System.out.println("Ett par (3,3): " + rules.onePair(testDice));
+        System.out.println("Ett par (6,6): " + rules.onePair(testDice2));
     }
-
-
 }
