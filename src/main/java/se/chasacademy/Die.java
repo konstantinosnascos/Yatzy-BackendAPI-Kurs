@@ -5,7 +5,7 @@ public class Die {
     private int value;
     private boolean held;
 
-    public Die(int value, boolean held) {
+    public Die() {
         this.value = 1;
         this.held = false;
     }
