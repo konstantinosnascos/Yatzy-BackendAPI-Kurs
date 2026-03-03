@@ -11,11 +11,16 @@ public class YatzyGame {
 
     public void play() {
 
+        printHeader();
+
         for (Category category : Category.values()){
         int[] dice = rollNew();
         int score = category.calculate(dice);
         scoreCard.registerScore(category, score);
+        printRow(category.getDisplayName(), dice, score);
         }
+
+        printTotal();
     }
 
     private int[] rollNew(){

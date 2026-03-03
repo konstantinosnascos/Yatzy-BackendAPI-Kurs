@@ -95,20 +95,20 @@ public class Main {
         System.out.println("Ingen stege: " + rules.smallStraight(ingen));
     }
 
-    public static void testScoreCard() {
-        ScoreCard card = new ScoreCard();
-
-        card.registerScore("ettor", 3);
-        card.registerScore("par", 12);
-
-        System.out.println("Total: " + card.getTotalScore());
-        System.out.println("Par tillganglig: " + card.isAvailable("par"));
-        System.out.println("Treor tillganglig: " + card.isAvailable("treor"));
-
-        try {
-            card.registerScore("par", 10);
-        } catch (IllegalStateException e) {
-            System.out.println("Fel: " + e.getMessage());
-        }
-    }
+//    public static void testScoreCard() {
+//        ScoreCard card = new ScoreCard();
+//
+//        card.registerScore("ettor", 3);
+//        card.registerScore("par", 12);
+//
+//        System.out.println("Total: " + card.getTotalScore());
+//        System.out.println("Par tillganglig: " + card.isAvailable("par"));
+//        System.out.println("Treor tillganglig: " + card.isAvailable("treor"));
+//
+//        try {
+//            card.registerScore("par", 10);
+//        } catch (IllegalStateException e) {
+//            System.out.println("Fel: " + e.getMessage());
+//        }
+//    }
 }
