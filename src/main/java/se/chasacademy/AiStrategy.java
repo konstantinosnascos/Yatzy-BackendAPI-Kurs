@@ -33,30 +33,30 @@ public class AiStrategy {
     }
 
     private boolean[] holdHighestPair(int[] dice){
-        return null;
+        return new boolean[dice.length];
     }
 
     private boolean[] holdTwoPair(int[] dice){
-        return null;
+        return new boolean[dice.length];
     }
 
     private boolean[] holdForThree(int[] dice){
-        return null;
+        return new boolean[dice.length];
     }
 
     private boolean[] holdForFour(int[] dice, int number){
-        return null;
+        return new boolean[dice.length];
     }
 
     private boolean[] holdForFullHouse(int[] dice){
-        return null;
+        return new boolean[dice.length];
     }
 
     private boolean[] holdForStraight(int[] dice, int number){
-        return null;
+        return new boolean[dice.length];
     }
 
     private boolean[] holdForHighChance(int[] dice){
-        return null;
+        return new boolean[dice.length];
     }
 }
