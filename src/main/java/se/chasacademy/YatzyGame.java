@@ -9,7 +9,14 @@ public class YatzyGame {
         this.rules = new GameRules();
     }
 
-    public void showResults(int[] dice) {
+    public void play() {
+        diceSet.rollAll();
+        int[] dice = diceSet.getDiceValues();
+
+        showResults(dice);
+    }
+
+    private void showResults(int[] dice) {
         System.out.println("\n+--------------------+--------+");
         System.out.println("| Kategori           | Poang  |");
         System.out.println("+--------------------+--------+");

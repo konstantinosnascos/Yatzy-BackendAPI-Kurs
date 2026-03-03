@@ -3,10 +3,8 @@ package se.chasacademy;
 public class Main {
     public static void main(String[] args) {
 
-        int[] diceTest = {5,6,3,2,1};
-
         YatzyGame game = new YatzyGame();
-        game.showResults(diceTest);
+        game.play();
 
 
 
