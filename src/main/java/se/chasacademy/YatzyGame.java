@@ -10,11 +10,45 @@ public class YatzyGame {
     }
 
     public void play() {
+
+        for (Category category : Category.values()){
+        int[] dice = rollNew();
+        int score = category.calculate(dice);
+        scoreCard.registerScore(category, score);
+        }
     }
 
     private int[] rollNew(){
         diceSet.reset();
         diceSet.rollAll();
         return diceSet.getDiceValues();
+    }
+
+    private void printHeader() {
+        System.out.println("+--------------------+-----------+--------+");
+        System.out.println("| Kategori           | Tarningar | Poang  |");
+        System.out.println("+--------------------+-----------+--------+");
+    }
+
+    private void printRow(String category, int[] dice, int score) {
+        String marker = score > 0 ? "*" : " ";
+        System.out.printf("| %-18s | %9s | %4d %s |%n",
+                category, formatDice(dice), score, marker);
+    }
+
+    private void printTotal() {
+        System.out.println("+--------------------+-----------+--------+");
+        System.out.printf("| %-18s | %9s | %4d   |%n",
+                "TOTAL", "", scoreCard.getTotalScore());
+        System.out.println("+--------------------+-----------+--------+");
+    }
+
+    private String formatDice(int[] dice) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < dice.length; i++) {
+            if (i > 0) sb.append(" ");
+            sb.append(dice[i]);
+        }
+        return sb.toString();
     }
 }
