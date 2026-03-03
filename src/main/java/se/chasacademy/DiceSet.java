@@ -8,6 +8,9 @@ public class DiceSet {
     private List<Die> dice;
 
     public DiceSet(int count){
+        if (count < 1) {
+            throw new IllegalArgumentException("Need at least 1 die: "  + count);
+        }
         dice = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             dice.add(new Die());
