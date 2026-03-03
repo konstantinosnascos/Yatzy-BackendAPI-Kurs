@@ -3,10 +3,13 @@ package se.chasacademy;
 public class YatzyGame {
     private final DiceSet diceSet;
     private final ScoreCard scoreCard;
+    private final AiStrategy aiStrategy;
+    private static final int MAX_ROLLS = 3;
 
     public YatzyGame() {
         this.diceSet = new DiceSet(5);
         this.scoreCard = new ScoreCard();
+        this.aiStrategy = new AiStrategy();
     }
 
     public void play() {
@@ -14,7 +17,7 @@ public class YatzyGame {
         printHeader();
 
         for (Category category : Category.values()){
-        int[] dice = rollNew();
+        int[] dice = rollNew(category);
         int score = category.calculate(dice);
         scoreCard.registerScore(category, score);
         printRow(category.getDisplayName(), dice, score);
@@ -23,9 +26,18 @@ public class YatzyGame {
         printTotal();
     }
 
-    private int[] rollNew(){
+    private int[] rollNew(Category category) {
         diceSet.reset();
         diceSet.rollAll();
+
+        for (int roll = 1; roll < MAX_ROLLS; roll++) {
+        int[] current = diceSet.getDiceValues();
+        boolean[] hold = aiStrategy.chooseHeld(category, current);
+        diceSet.useHold(hold);
+        diceSet.rollAll();
+        }
+
+        diceSet.reset();
         return diceSet.getDiceValues();
     }
 
