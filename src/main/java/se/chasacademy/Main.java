@@ -24,7 +24,20 @@ public class Main {
 
         System.out.println("Haller (treor): ");
         for (int i = 0; i < holds.length; i++) {
-            System.out.println("  Tarning " + (i + 1) + ": " + dice[i] + " -> " + (holds[i] ? "Hall" : "Kasta"));
+            System.out.println("  Tarning " + (i + 1) + ": " + dice[i] + " -> " + (holds[i] ? "HALL" : "RULLA"));
+        }
+
+        holds = ai.chooseHeld(Category.ONES, dice);
+        System.out.println("\nHaller (ettor): ");
+        for (int i = 0; i < holds.length; i++) {
+            System.out.println("  Tarning " + (i + 1) + ": " + dice[i] + " -> " + (holds[i] ? "HALL" : "RULLA"));
+        }
+
+        // Testa med sexor - ska inte hålla något
+        holds = ai.chooseHeld(Category.SIXES, dice);
+        System.out.println("\nHaller (sexor): ");
+        for (int i = 0; i < holds.length; i++) {
+            System.out.println("  Tarning " + (i + 1) + ": " + dice[i] + " -> " + (holds[i] ? "HALL" : "RULLA"));
         }
     }
 }
