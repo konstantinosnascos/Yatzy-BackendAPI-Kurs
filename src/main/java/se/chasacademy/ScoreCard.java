@@ -23,8 +23,14 @@ public class ScoreCard {
     }
 
     public int getTotalScore(){
-        return 0;
+        int total = 0;
+        for (int score : scores.values()){
+            total += score;
+        }
+        return total;
     }
 
-    public Map<String, Integer> getScores(){return this.scores; }
+    public Map<String, Integer> getScores(){
+        return scores;
+    }
 }
