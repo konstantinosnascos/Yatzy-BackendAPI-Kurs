@@ -1,26 +1,18 @@
 package se.chasacademy;
 
+import java.util.function.Function;
+
 public enum Category {
-    ONES("Ettor"),
-    TWOS("Tvaor"),
-    THREES("Treor"),
-    FOURS("Fyror"),
-    FIVES("Femmor"),
-    SIXES("Sexor"),
-    ONE_PAIR("Ett par"),
-    TWO_PAIR("Tva par"),
-    THREE_OF_A_KIND("Tretal"),
-    FOUR_OF_A_KIND("Fyrtal"),
-    FULL_HOUSE("Kak"),
-    SMALL_STRAIGHT("Liten stege"),
-    BIG_STRAIGHT("Stor stege"),
-    CHANCE("Chans"),
-    YATZY("YATZY");
+    ONES("Ettor", dice -> new GameRules().sumOfNumber(dice,1)),
+    TWOS("Tvaor",dice -> new GameRules().sumOfNumber(dice, 2));
+
 
     private final String displayName;
+    private final Function<int[], Integer> scorer;
 
-    Category(String displayName) {
+    Category(String displayName, Function<int[], Integer> scorer) {
         this.displayName = displayName;
+        this.scorer = scorer;
     }
 
     public String getDisplayName() {

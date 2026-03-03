@@ -7,8 +7,7 @@ public class Main {
         game.play();
 
 
-
-
+//        System.out.println(Category.ONES.getDisplayName());
 //        testDie();
 //        testDiceSet();
 //        testGameRules();
