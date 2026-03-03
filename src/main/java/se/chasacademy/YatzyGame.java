@@ -12,5 +12,9 @@ public class YatzyGame {
     public void play() {
     }
 
-
+    private int[] rollNew(){
+        diceSet.reset();
+        diceSet.rollAll();
+        return diceSet.getDiceValues();
+    }
 }
