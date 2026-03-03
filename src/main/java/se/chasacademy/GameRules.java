@@ -3,6 +3,7 @@ package se.chasacademy;
 public class GameRules {
 
     public int sumOfNumber(int[] dice, int number) {
+        validateDice(dice);
         int sum = 0;
         for (int value : dice) {
             if (value == number) {
@@ -13,6 +14,7 @@ public class GameRules {
     }
 
     public int onePair(int[] dice){
+        validateDice(dice);
         int sum = 0;
 
         for (int number = 6; number > 0; number--) {
@@ -30,6 +32,7 @@ public class GameRules {
     }
 
     public int twoPair(int[] dice) {
+        validateDice(dice);
         int firstPair = onePair(dice);
         int check = firstPair / 2;
         int secondPair = 0;
@@ -56,6 +59,7 @@ public class GameRules {
     }
 
     public int threeOfAKind(int[] dice){
+        validateDice(dice);
         int sum = 0;
 
         for (int number = 6; number > 0; number--) {
@@ -73,6 +77,7 @@ public class GameRules {
     }
 
     public int fourOfAKind(int[] dice){
+        validateDice(dice);
         int sum = 0;
 
         for (int number = 6; number > 0; number--) {
@@ -90,6 +95,7 @@ public class GameRules {
     }
 
     public int chance(int[] dice){
+        validateDice(dice);
         int sum = 0;
         for(int value : dice){
             sum+=value;
@@ -127,6 +133,7 @@ public class GameRules {
     }
 
     public int yatzy(int[] dice){
+        validateDice(dice);
         int yatzy = 50;
         int firstDie = dice[0];
 
@@ -139,6 +146,7 @@ public class GameRules {
     }
 
     public int smallStraight(int[] dice){
+        validateDice(dice);
         int smallStraight = 15;
         int[] counts = new int[7];
         for (int value : dice) {
@@ -152,6 +160,7 @@ public class GameRules {
     }
 
     public int bigStraight(int[] dice){
+        validateDice(dice);
         int bigStraight = 20;
         int[] counts = new int[7];
         for (int value : dice) {
@@ -162,5 +171,11 @@ public class GameRules {
             return bigStraight;
         }
         return 0;
+    }
+
+    private static void validateDice(int[] dice) {
+        if (dice == null || dice.length == 0) {
+            throw new IllegalArgumentException("Dice-array cannot be null or empty");
+        }
     }
 }
