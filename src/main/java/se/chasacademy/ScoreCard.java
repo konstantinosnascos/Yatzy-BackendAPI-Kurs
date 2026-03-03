@@ -5,20 +5,20 @@ import java.util.Map;
 
 //spara poäng logik
 public class ScoreCard {
-    private Map<String, Integer> scores;
+    private Map<Category, Integer> scores;
 
     public ScoreCard() {
         scores = new HashMap<>();
     }
 
-    public void registerScore(String category, int score){
+    public void registerScore(Category category, int score){
         if (scores.containsKey(category)){
             throw new IllegalStateException(category + " is already used");
         }
         scores.put(category, score);
     }
 
-    public boolean isAvailable(String category){
+    public boolean isAvailable(Category category){
         return !scores.containsKey(category);
     }
 
@@ -30,7 +30,7 @@ public class ScoreCard {
         return total;
     }
 
-    public Map<String, Integer> getScores(){
+    public Map<Category, Integer> getScores(){
         return scores;
     }
 }
