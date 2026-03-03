@@ -25,7 +25,11 @@ public class AiStrategy {
     }
 
     private boolean[] holdNumber(int[] dice, int number){
-        return null;
+        boolean[] hold = new boolean[dice.length];
+        for (int i = 0; i < dice.length; i++){
+            hold[i] = dice[i] == number;
+        }
+        return hold;
     }
 
     private boolean[] holdHighestPair(int[] dice){
