@@ -13,7 +13,16 @@ public class YatzyGame {
         diceSet.rollAll();
         int[] dice = diceSet.getDiceValues();
 
+        showDice(dice);
         showResults(dice);
+    }
+
+    private void showDice(int[] dice) {
+        System.out.print("Tarningar: [");
+        for ( int value : dice ) {
+            System.out.print(value + " ");
+        }
+        System.out.println("]");
     }
 
     private void showResults(int[] dice) {
