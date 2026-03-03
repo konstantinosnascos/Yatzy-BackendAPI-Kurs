@@ -21,6 +21,9 @@ public class Die {
     }
 
     public void setValue(int value) {
+        if (value < 1 || value > 6) {
+            throw new IllegalArgumentException("Value must be between 1 and 6: "  + value);
+        }
         this.value = value;
     }
 
