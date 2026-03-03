@@ -41,6 +41,12 @@ public class DiceSet {
         }
     }
 
+    public void useHold(boolean[] hold){
+        for (int i = 0; i < dice.size(); i++) {
+            dice.get(i).setHeld(hold[i]);
+        }
+    }
+
     @Override
     public String toString() {
         return "DiceSet{" +
