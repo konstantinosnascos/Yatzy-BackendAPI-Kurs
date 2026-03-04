@@ -5,6 +5,7 @@ public class YatzyGame {
     private final ScoreCard scoreCard;
     private final AiStrategy aiStrategy;
     private static final int MAX_ROLLS = 3;
+    private static final int TOTAL_ROUNDS = 15;
 
     public YatzyGame() {
         this.diceSet = new DiceSet(5);
@@ -16,11 +17,25 @@ public class YatzyGame {
 
         printHeader();
 
-        for (Category category : Category.values()){
-            int[] dice = rollNew(category);
-            int score = category.calculate(dice);
-            scoreCard.registerScore(category, score);
-            printRow(category.getDisplayName(), dice, score);
+        for(int round = 0; round < TOTAL_ROUNDS; round++) {
+            diceSet.reset();
+            diceSet.rollAll();
+
+            int[] current =  diceSet.getDiceValues();
+            Category chosen = aiStrategy.chooseCategory(current, scoreCard);
+
+            for (int roll = 1; roll <= MAX_ROLLS; roll++) {
+                current = diceSet.getDiceValues();
+                boolean[] hold = aiStrategy.chooseHeld(chosen, current);
+                diceSet.useHold(hold);
+                diceSet.rollAll();
+            }
+
+            diceSet.reset();
+            int[] finalDice = diceSet.getDiceValues();
+            int score = chosen.calculate(finalDice);
+            scoreCard.registerScore(chosen, score);
+            printRow(chosen.getDisplayName(), finalDice, score);
         }
 
         printTotal();

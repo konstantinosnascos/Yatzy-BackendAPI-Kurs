@@ -202,4 +202,13 @@ public class AiStrategy {
         }
         return hold;
     }
+
+    public Category chooseCategory(int[] dice, ScoreCard scoreCard){
+        for (Category category : Category.values()) {
+            if (scoreCard.isAvailable(category)) {
+                return category;
+            }
+        }
+        throw new IllegalArgumentException("No category available");
+    }
 }
