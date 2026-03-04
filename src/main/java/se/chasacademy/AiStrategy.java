@@ -148,7 +148,20 @@ public class AiStrategy {
     }
 
     private boolean[] holdForStraight(int[] dice, int number){
-        return new boolean[dice.length];
+        boolean[] hold = new boolean[dice.length];
+        boolean[] needed = new boolean[7];
+
+        for (int i = number; i < number + 5; i++){
+            needed[i] = true;
+        }
+
+        for (int i = 0; i < dice.length; i++){
+            if(needed[dice[i]]){
+                hold[i] = true;
+                needed[dice[i]] = false;
+            }
+        }
+        return hold;
     }
 
     private boolean[] holdForHighChance(int[] dice){
