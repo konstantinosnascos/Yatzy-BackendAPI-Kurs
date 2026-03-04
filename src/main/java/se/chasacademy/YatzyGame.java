@@ -28,7 +28,7 @@ public class YatzyGame {
             int[] current =  diceSet.getDiceValues();
             Category chosen = categoryPicker.chooseCategory(current, scoreCard);
 
-            for (int roll = 1; roll <= MAX_ROLLS; roll++) {
+            for (int roll = 1; roll < MAX_ROLLS; roll++) {
                 current = diceSet.getDiceValues();
                 boolean[] hold = aiStrategy.chooseHeld(chosen, current);
                 diceSet.useHold(hold);
