@@ -102,4 +102,22 @@ public class CategoryPicker {
         }
         return false;
     }
+
+    public Category chooseScoringCategory(int[] dice, ScoreCard scoreCard, Category category){
+        if (category.calculate(dice)>0){
+            return category;
+        }
+
+        Category best = null;
+        int bestScore = -1;
+        for(Category cat : Category.values()){
+            if(!scoreCard.isAvailable(cat)) continue;
+            int score = cat.calculate(dice);
+            if (score > bestScore) {
+                bestScore = score;
+                best = cat;
+            }
+        }
+        return best;
+    }
 }
