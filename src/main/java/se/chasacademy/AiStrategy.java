@@ -65,20 +65,6 @@ public class AiStrategy {
     }
 
     private boolean[] holdTwoPair(int[] dice){
-//        int count = 2;
-//        int[] counts = new int[7];
-//        for (int value : dice){
-//            counts[value]++;
-//        }
-//        boolean[] hold = new boolean[dice.length];
-//
-//        for (int i = 0; i < dice.length; i++){
-//            hold[i] = counts[dice[i]] >= count;
-//
-//        }
-//            return hold;
-        //detta fungerade inte för jag kunde då hålla mot 4 av en sort istället för 2 av 2
-
         boolean[] hold = new boolean[dice.length];
         int[] counts = new int[7];
         for (int value : dice){
