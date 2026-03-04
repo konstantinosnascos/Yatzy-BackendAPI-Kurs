@@ -7,17 +7,19 @@ public class YatzyGame {
     private final CategoryPicker categoryPicker;
     private static final int MAX_ROLLS = 3;
     private static final int TOTAL_ROUNDS = 15;
+    private final ScorePrinter scorePrinter;
 
     public YatzyGame() {
         this.diceSet = new DiceSet(5);
         this.scoreCard = new ScoreCard();
         this.aiStrategy = new AiStrategy();
         this.categoryPicker = new CategoryPicker();
+        this.scorePrinter = new ScorePrinter();
     }
 
     public void play() {
 
-        printHeader();
+        scorePrinter.printHeader();
 
         for(int round = 0; round < TOTAL_ROUNDS; round++) {
             diceSet.reset();
@@ -37,10 +39,10 @@ public class YatzyGame {
             int[] finalDice = diceSet.getDiceValues();
             int score = chosen.calculate(finalDice);
             scoreCard.registerScore(chosen, score);
-            printRow(chosen.getDisplayName(), finalDice, score);
+            scorePrinter.printRow(chosen.getDisplayName(), finalDice, score);
         }
 
-        printTotal();
+        scorePrinter.printTotal(scoreCard);
     }
 
     private int[] rollNew(Category category) {
@@ -58,35 +60,5 @@ public class YatzyGame {
         return diceSet.getDiceValues();
     }
 
-    private void printHeader() {
-        System.out.println("+--------------------+-----------+--------+");
-        System.out.println("| Kategori           | Tarningar | Poang  |");
-        System.out.println("+--------------------+-----------+--------+");
-    }
 
-    private void printRow(String category, int[] dice, int score) {
-        String marker = score > 0 ? "*" : " ";
-        System.out.printf("| %-18s | %9s | %4d %s |%n",
-                category, formatDice(dice), score, marker);
-    }
-
-    private void printTotal() {
-        System.out.println("+--------------------+-----------+--------+");
-        System.out.printf("| %-18s | %9s | %4d   |%n",
-                "Ovre sektion", "", scoreCard.getPointsFromNumberSection());
-        System.out.printf("| %-18s | %9s | %4d   |%n",
-                "Bonus", "", scoreCard.getBonus());
-        System.out.printf("| %-18s | %9s | %4d   |%n",
-                "TOTAL", "", scoreCard.getTotalScore());
-        System.out.println("+--------------------+-----------+--------+");
-    }
-
-    private String formatDice(int[] dice) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < dice.length; i++) {
-            if (i > 0) sb.append(" ");
-            sb.append(dice[i]);
-        }
-        return sb.toString();
-    }
 }
