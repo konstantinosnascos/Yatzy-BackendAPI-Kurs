@@ -102,7 +102,18 @@ public class AiStrategy {
     }
 
     private boolean[] holdForThree(int[] dice){
-        return new boolean[dice.length];
+        boolean[] hold = new boolean[dice.length];
+        int score = gameRules.threeOfAKind(dice);
+
+        if (score > 0 ) {
+            int dieValue = score / 3;
+            for (int i = 0; i < dice.length; i++){
+                hold[i] = dice[i] == dieValue || dice[i] == 6;
+            }
+        } else {
+            hold = holdHighestPair(dice);
+        }
+        return hold; //om tid finns senare,stoppa håll 6 efter andra kastet. om inte 2 sexor finns nu, så sikta på 3 av existerande par endast.
     }
 
     private boolean[] holdForFour(int[] dice, int number){
