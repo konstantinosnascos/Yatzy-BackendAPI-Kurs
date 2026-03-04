@@ -196,6 +196,10 @@ public class AiStrategy {
     }
 
     private boolean[] holdForHighChance(int[] dice){
-        return new boolean[dice.length];
+        boolean[] hold = new boolean[dice.length];
+        for (int i = 0; i < dice.length; i++){
+            hold[i] = dice[i] > 4;
+        }
+        return hold;
     }
 }
