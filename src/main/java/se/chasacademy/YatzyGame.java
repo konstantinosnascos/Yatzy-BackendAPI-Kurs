@@ -37,9 +37,11 @@ public class YatzyGame {
 
             diceSet.reset();
             int[] finalDice = diceSet.getDiceValues();
-            int score = chosen.calculate(finalDice);
-            scoreCard.registerScore(chosen, score);
-            scorePrinter.printRow(chosen.getDisplayName(), finalDice, score);
+
+            Category finalChosen = categoryPicker.chooseScoringCategory(finalDice, scoreCard, chosen);
+            int score = finalChosen.calculate(finalDice);
+            scoreCard.registerScore(finalChosen, score);
+            scorePrinter.printRow(finalChosen.getDisplayName(), finalDice, score);
         }
 
         scorePrinter.printTotal(scoreCard);
