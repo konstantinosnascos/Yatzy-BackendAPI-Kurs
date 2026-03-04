@@ -2,6 +2,8 @@ package se.chasacademy;
 
 public class AiStrategy {
 
+    private final GameRules gameRules = new GameRules();
+
     public boolean[] chooseHeld(Category category, int[] dice){
 
         return switch (category) {
@@ -33,7 +35,18 @@ public class AiStrategy {
     }
 
     private boolean[] holdHighestPair(int[] dice){
-        return new boolean[dice.length];
+        boolean[] hold = new boolean[dice.length];
+        int score = gameRules.onePair(dice);
+
+        if (score > 0 ) {
+            int dieValue = score / 2;
+            for (int i = 0; i < dice.length; i++){
+                hold[i] = dice[i] == dieValue;
+            }
+        } else {
+            return new boolean[dice.length];
+        }
+        return hold;
     }
 
     private boolean[] holdTwoPair(int[] dice){
