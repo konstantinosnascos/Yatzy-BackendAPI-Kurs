@@ -4,6 +4,7 @@ public class YatzyGame {
     private final DiceSet diceSet;
     private final ScoreCard scoreCard;
     private final AiStrategy aiStrategy;
+    private final CategoryPicker categoryPicker;
     private static final int MAX_ROLLS = 3;
     private static final int TOTAL_ROUNDS = 15;
 
@@ -11,6 +12,7 @@ public class YatzyGame {
         this.diceSet = new DiceSet(5);
         this.scoreCard = new ScoreCard();
         this.aiStrategy = new AiStrategy();
+        this.categoryPicker = new CategoryPicker();
     }
 
     public void play() {
@@ -22,7 +24,7 @@ public class YatzyGame {
             diceSet.rollAll();
 
             int[] current =  diceSet.getDiceValues();
-            Category chosen = aiStrategy.chooseCategory(current, scoreCard);
+            Category chosen = categoryPicker.chooseCategory(current, scoreCard);
 
             for (int roll = 1; roll <= MAX_ROLLS; roll++) {
                 current = diceSet.getDiceValues();
