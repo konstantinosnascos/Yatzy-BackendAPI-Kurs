@@ -16,12 +16,11 @@ public class AiStrategy {
             case ONE_PAIR -> holdHighestPair(dice);
             case TWO_PAIR -> holdTwoPair(dice);
             case THREE_OF_A_KIND -> holdForThree(dice);
-            case FOUR_OF_A_KIND -> holdForFour(dice, 4);
+            case FOUR_OF_A_KIND, YATZY -> holdForFour(dice);
             case CHANCE -> holdForHighChance(dice);
             case SMALL_STRAIGHT -> holdForStraight(dice, 1);
             case BIG_STRAIGHT ->  holdForStraight(dice, 2);
             case FULL_HOUSE ->  holdForFullHouse(dice);
-            case YATZY -> holdForFour(dice, 5);
 
         };
     }
@@ -48,6 +47,19 @@ public class AiStrategy {
                 hold[i] = dice[i] == 6;
             }
             return hold;
+        }
+        return hold;
+    }
+
+    private boolean[] holdHighestPairOnly(int[] dice){
+        boolean[] hold = new boolean[dice.length];
+        int score = gameRules.onePair(dice);
+
+        if (score > 0 ) {
+            int dieValue = score / 2;
+            for (int i = 0; i < dice.length; i++){
+                hold[i] = dice[i] == dieValue;
+            }
         }
         return hold;
     }
@@ -108,16 +120,27 @@ public class AiStrategy {
         if (score > 0 ) {
             int dieValue = score / 3;
             for (int i = 0; i < dice.length; i++){
-                hold[i] = dice[i] == dieValue || dice[i] == 6;
+                hold[i] = dice[i] == dieValue;
             }
         } else {
-            hold = holdHighestPair(dice);
+            hold = holdHighestPairOnly(dice);
         }
-        return hold; //om tid finns senare,stoppa håll 6 efter andra kastet. om inte 2 sexor finns nu, så sikta på 3 av existerande par endast.
+        return hold;
     }
 
-    private boolean[] holdForFour(int[] dice, int number){
-        return new boolean[dice.length];
+    private boolean[] holdForFour(int[] dice){
+        boolean[] hold = new boolean[dice.length];
+        int score = gameRules.fourOfAKind(dice);
+
+        if (score > 0) {
+            int dieValue = score / 4;
+            for (int i = 0; i < dice.length; i++) {
+                hold[i] = dice[i] == dieValue;
+            }
+        } else {
+            hold = holdForThree(dice);
+        }
+        return hold;
     }
 
     private boolean[] holdForFullHouse(int[] dice){
