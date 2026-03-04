@@ -41,7 +41,7 @@ public class AiStrategy {
         if (score > 0 ) {
             int dieValue = score / 2;
             for (int i = 0; i < dice.length; i++){
-                hold[i] = dice[i] == dieValue;
+                hold[i] = dice[i] == dieValue || dice[i] == 6;
             }
         } else {
             for (int i = 0; i < dice.length; i++){
