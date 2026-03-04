@@ -35,4 +35,9 @@ public enum Category {
     public int calculate(int[] dice) {
         return scorer.apply(dice);
     }
+
+    public boolean isNumberSection() {
+        return this == ONES || this == TWOS || this == THREES
+                || this == FOURS || this == FIVES || this == SIXES;
+    }
 }
