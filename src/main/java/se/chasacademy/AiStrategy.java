@@ -144,7 +144,38 @@ public class AiStrategy {
     }
 
     private boolean[] holdForFullHouse(int[] dice){
-        return new boolean[dice.length];
+        boolean[] hold = new boolean[dice.length];
+        int[] counts = new int[7];
+        for (int value : dice){
+            counts[value]++;
+        }
+
+        int firstPair = 0;
+        for (int i = 6; i >= 1; i--){
+            if(counts[i] >= 2){
+                firstPair = i;
+                break;
+            }
+        }
+        int secondPair = 0;
+        for (int i = 6; i >= 1; i--){
+            if(counts[i] >= 2 && i != firstPair){
+                secondPair = i;
+                break;
+            }
+        }
+
+        int[] holds = new int[7];
+        for (int i = 0; i < dice.length; i++){
+            if(dice[i] == firstPair && holds[firstPair] < 3){
+                hold[i] = true;
+                holds[firstPair]++;
+            } else if (dice[i] == secondPair && holds[secondPair] < 3) {
+                hold[i] = true;
+                holds[secondPair]++;
+            }
+        }
+        return hold;
     }
 
     private boolean[] holdForStraight(int[] dice, int number){
