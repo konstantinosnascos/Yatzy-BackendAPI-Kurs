@@ -44,7 +44,10 @@ public class AiStrategy {
                 hold[i] = dice[i] == dieValue;
             }
         } else {
-            return new boolean[dice.length];
+            for (int i = 0; i < dice.length; i++){
+                hold[i] = dice[i] == 6;
+            }
+            return hold;
         }
         return hold;
     }
