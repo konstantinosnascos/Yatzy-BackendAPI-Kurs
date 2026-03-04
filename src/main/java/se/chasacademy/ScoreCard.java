@@ -33,4 +33,18 @@ public class ScoreCard {
     public Map<Category, Integer> getScores(){
         return scores;
     }
+
+    public int getPointsFromNumberSection() {
+        int total = 0;
+        for (Category category : Category.values()){
+            if(category.isNumberSection()){
+                total += scores.getOrDefault(category, 0);
+            }
+        }
+        return total;
+    }
+
+    public int getBonus(){
+        return getPointsFromNumberSection() >= 63 ? 50 : 0;
+    }
 }

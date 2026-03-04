@@ -17,10 +17,10 @@ public class YatzyGame {
         printHeader();
 
         for (Category category : Category.values()){
-        int[] dice = rollNew(category);
-        int score = category.calculate(dice);
-        scoreCard.registerScore(category, score);
-        printRow(category.getDisplayName(), dice, score);
+            int[] dice = rollNew(category);
+            int score = category.calculate(dice);
+            scoreCard.registerScore(category, score);
+            printRow(category.getDisplayName(), dice, score);
         }
 
         printTotal();
@@ -31,10 +31,10 @@ public class YatzyGame {
         diceSet.rollAll();
 
         for (int roll = 1; roll < MAX_ROLLS; roll++) {
-        int[] current = diceSet.getDiceValues();
-        boolean[] hold = aiStrategy.chooseHeld(category, current);
-        diceSet.useHold(hold);
-        diceSet.rollAll();
+            int[] current = diceSet.getDiceValues();
+            boolean[] hold = aiStrategy.chooseHeld(category, current);
+            diceSet.useHold(hold);
+            diceSet.rollAll();
         }
 
         diceSet.reset();
@@ -55,6 +55,10 @@ public class YatzyGame {
 
     private void printTotal() {
         System.out.println("+--------------------+-----------+--------+");
+        System.out.printf("| %-18s | %9s | %4d   |%n",
+                "Ovre sektion", "", scoreCard.getPointsFromNumberSection());
+        System.out.printf("| %-18s | %9s | %4d   |%n",
+                "Bonus", "", scoreCard.getBonus());
         System.out.printf("| %-18s | %9s | %4d   |%n",
                 "TOTAL", "", scoreCard.getTotalScore());
         System.out.println("+--------------------+-----------+--------+");
