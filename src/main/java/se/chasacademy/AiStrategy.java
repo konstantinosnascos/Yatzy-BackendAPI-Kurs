@@ -204,11 +204,60 @@ public class AiStrategy {
     }
 
     public Category chooseCategory(int[] dice, ScoreCard scoreCard){
+        Category bestNumber = chooseBestNumbers(dice, scoreCard);
+        if (bestNumber != null) {
+            return bestNumber;
+        }
         for (Category category : Category.values()) {
-            if (scoreCard.isAvailable(category)) {
+            if (!category.isNumberSection() && scoreCard.isAvailable(category)) {
                 return category;
             }
         }
-        throw new IllegalArgumentException("No category available");
+        for(Category category : Category.values()){
+            if(scoreCard.isAvailable(category)){
+                return category;
+            }
+        }
+
+        throw new IllegalStateException("No categories available");
+    }
+
+    public Category chooseBestNumbers(int[] dice, ScoreCard scoreCard){
+        int[] counts = new int[7];
+        for (int value : dice){
+            counts[value]++;
+        }
+
+        int bestValue = -1;
+        int bestCount = 0;
+        for (int i = 6; i >= 1; i--){
+            if (counts[i] > bestCount) {
+                bestCount = counts[i];
+                bestValue = i;
+            }
+        }
+        Category target = numberToCategory(bestValue);
+        if (target != null && scoreCard.isAvailable(target)) {
+            return target;
+        }
+        for (int i = 6; i >= 1; i--){
+            Category category = numberToCategory(i);
+            if (category != null && scoreCard.isAvailable(category) && counts[i] >=2) {
+                return category;
+            }
+        }
+        return null;
+    }
+
+    private Category numberToCategory(int value){
+        return switch (value){
+            case 1 -> Category.ONES;
+            case 2 -> Category.TWOS;
+            case 3 -> Category.THREES;
+            case 4 -> Category.FOURS;
+            case 5 -> Category.FIVES;
+            case 6 -> Category.SIXES;
+            default -> null;
+        };
     }
 }
