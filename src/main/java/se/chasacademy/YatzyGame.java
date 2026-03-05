@@ -19,13 +19,11 @@ public class YatzyGame {
 
     public void play() {
 
-        scorePrinter.printHeader();
-
-        for(int round = 0; round < TOTAL_ROUNDS; round++) {
+        for (int round = 0; round < TOTAL_ROUNDS; round++) {
             diceSet.reset();
             diceSet.rollAll();
 
-            int[] current =  diceSet.getDiceValues();
+            int[] current = diceSet.getDiceValues();
             Category chosen = categoryPicker.chooseCategory(current, scoreCard);
 
             for (int roll = 1; roll < MAX_ROLLS; roll++) {
@@ -40,11 +38,10 @@ public class YatzyGame {
 
             Category finalChosen = categoryPicker.chooseScoringCategory(finalDice, scoreCard, chosen);
             int score = finalChosen.calculate(finalDice);
-            scoreCard.registerScore(finalChosen, score);
-            scorePrinter.printRow(finalChosen.getDisplayName(), finalDice, score);
-        }
 
-        scorePrinter.printTotal(scoreCard);
+            scoreCard.registerScore(finalChosen, score, finalDice);
+        }
+        scorePrinter.printFullScorecard(scoreCard);
     }
 
     private int[] rollNew(Category category) {

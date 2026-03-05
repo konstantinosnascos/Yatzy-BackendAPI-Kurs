@@ -6,16 +6,15 @@ import java.util.Map;
 //spara poäng logik
 public class ScoreCard {
     private Map<Category, Integer> scores;
+    private final Map<Category, int[]> diceUsed= new HashMap<>();
 
     public ScoreCard() {
         scores = new HashMap<>();
     }
 
-    public void registerScore(Category category, int score){
-        if (scores.containsKey(category)){
-            throw new IllegalStateException(category + " is already used");
-        }
+    public void registerScore(Category category, int score, int[] dice) {
         scores.put(category, score);
+        diceUsed.put(category, dice.clone());
     }
 
     public boolean isAvailable(Category category){
@@ -46,5 +45,13 @@ public class ScoreCard {
 
     public int getBonus(){
         return getPointsFromNumberSection() >= 63 ? 50 : 0;
+    }
+
+    public int[] getDice(Category category){
+        return diceUsed.getOrDefault(category, new int[0]);
+    }
+
+    public int getScore(Category category) {
+        return scores.getOrDefault(category, 0);
     }
 }
